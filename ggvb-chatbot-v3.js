@@ -7,7 +7,7 @@
   const questions = [
     {
       question: 'How much does training cost?',
-      answer: 'Training rates are per athlete: 1-on-1 $80, 2 athletes $50 each, 3 athletes $40 each, and 4 athletes $30 each.'
+      answer: 'Training rates are per athlete: 1-on-1 $80, 2 athletes $50 each, "Reps" $20, Group $20.'
     },
     {
       question: 'How do I request a session?',
@@ -15,7 +15,7 @@
     },
     {
       question: 'Do you offer group training?',
-      answer: 'Yes! I offer small-group training for 2 to 4 athletes.'
+      answer: 'Yes! for more than 2 in a group email me so we can plan.'
     },
     {
       question: 'Do you offer video feedback?',
