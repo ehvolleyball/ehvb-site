@@ -320,6 +320,137 @@ main {
 
   </header>
 
+  <style>
+#ggvb-counters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #a90000;
+  padding: 30px 15px;
+  gap: 15px;
+  text-align: center;
+  color: white;
+}
+
+.ggvb-counter-number {
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 800;
+  font-family: Arial, sans-serif;
+}
+
+.ggvb-counter-label {
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  #ggvb-counters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+
+<section id="ggvb-counters">
+
+  <div>
+    <div class="ggvb-counter-number"
+         id="ggvb-players">—</div>
+    <div class="ggvb-counter-label">
+      Players Trained
+    </div>
+  </div>
+
+  <div>
+    <div class="ggvb-counter-number"
+         id="ggvb-sessions">—</div>
+    <div class="ggvb-counter-label">
+      Training Sessions
+    </div>
+  </div>
+
+  <div>
+    <div class="ggvb-counter-number"
+         id="ggvb-years">—</div>
+    <div class="ggvb-counter-label">
+      Years Coaching
+    </div>
+  </div>
+
+  <div>
+    <div class="ggvb-counter-number"
+         id="ggvb-subscribers">—</div>
+    <div class="ggvb-counter-label">
+      YouTube Subscribers
+    </div>
+  </div>
+
+</section>
+
+<script>
+function animateGGVBCounter(id, target) {
+  const element = document.getElementById(id);
+
+  if (!Number.isSafeInteger(target) || target < 0) {
+    element.textContent = "—";
+    return;
+  }
+
+  if (window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches) {
+    element.textContent = target.toLocaleString();
+    return;
+  }
+
+  const duration = 2000;
+  const startTime = performance.now();
+
+  function update(currentTime) {
+    const progress = Math.min(
+      (currentTime - startTime) / duration, 1
+    );
+
+    const eased = 1 - Math.pow(1 - progress, 3);
+
+    element.textContent = Math.floor(
+      eased * target
+    ).toLocaleString();
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    }
+  }
+
+  requestAnimationFrame(update);
+}
+
+window.ggvbReceiveCounters = function(data) {
+
+  const observer = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+
+      animateGGVBCounter("ggvb-players", data.players);
+      animateGGVBCounter("ggvb-sessions", data.sessions);
+      animateGGVBCounter("ggvb-years", data.years);
+      animateGGVBCounter("ggvb-subscribers", data.subscribers);
+
+      observer.disconnect();
+    }
+  }, { threshold: 0.2 });
+
+  observer.observe(
+    document.getElementById("ggvb-counters")
+  );
+};
+
+const counterScript = document.createElement("script");
+
+counterScript.src =
+  "https://script.google.com/macros/s/AKfycbx65Jp3FKfRre6r7_sIG4pTJiItskbtR3OiIgJeo-nJ1SkJKFF-x7mWLKYRMy_e9eAo3g/exec";
+
+document.body.appendChild(counterScript);
+</script>
 
   <!-- MAIN CONTENT -->
 
